@@ -16,6 +16,8 @@ typedef float f32;
 // ---------------------------------------------------------------- memory ----
 
 static const u32 kArenaBytes = 64u << 20;
+// Closer than this to B's surface is a contact, not an overlap, in millimetres.
+static const f32 kContactMm = 1e-3f;
 __attribute__((aligned(16))) static u8 gArena[kArenaBytes];
 static u32 gArenaTop = 0;
 
@@ -582,7 +584,10 @@ i32 fc_measure(i32 maxSamples) {
       f32 h = sqrtf32(best2);
       // A face inside B has no clearance, so it reads as zero. The distance to
       // the surface of B would only hide the overlap behind a number.
-      if (insideB(px, py, pz)) { gInside++; h = 0; }
+      // A face that lies on the surface is a contact, not an overlap: the
+      // parity test can call such a point inside, so a face with no clearance
+      // stays a touch and is not counted here. The epsilon is 0.001 mm.
+      if (h > kContactMm && insideB(px, py, pz)) { gInside++; h = 0; }
       gValues[t] = h;
       finite[gHits++] = h;
       sum += (double)h;

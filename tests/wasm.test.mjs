@@ -96,6 +96,7 @@ test('a 0.1 mm gap reads 0.1 mm', () => {
 test('touching parts read zero', () => {
   const r = run(binaryStl(box(2, 2, 8.0, 8, 8, 4, false)), seat);
   assert.ok(r.min < 0.002);
+  assert.equal(r.inside, 0, 'a contact is not an overlap');
 });
 
 test('an overlapping part reports faces inside the seat', () => {

@@ -80,6 +80,7 @@ int main() {
   // Touching: the answer is zero.
   check(run(boxStl(2, 2, 8.0f, 8, 8, 4, false), seat, s), "touching parts load and measure");
   check(s[4] < 0.002f, "touching parts give a zero gap");
+  check(s[13] == 0, "touching parts report no face inside the seat");
 
   // Overlap 0.5 mm: surfaces cross, and some faces of the part are inside.
   check(run(boxStl(2, 2, 7.5f, 8, 8, 4, false), seat, s), "overlapping parts load and measure");

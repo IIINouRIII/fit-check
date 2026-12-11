@@ -114,8 +114,9 @@ module on every push and runs both suites.
 - Only sampled face centres are measured. Two surfaces can cross without a
   sampled centre sitting on the crossing, so a crossing can read as a small
   gap; the "faces inside B" count is the reliable overlap signal.
-- A face that lies exactly on the surface of B can count as inside, because the
-  inside test is a parity count.
+- A face within 0.001 mm of B's surface counts as a contact, not an overlap:
+  the inside test is a parity count and would call it inside. An overlap thinner
+  than 0.001 mm is therefore read as touching, not flagged.
 - Only triangle pairs are compared. No repair, no OBJ or 3MF, no volume.
 - Units are read as millimetres. STL has no units.
 - The wasm build holds one pair at a time.

@@ -110,6 +110,7 @@
 
     const touch = run(binaryStl(box(2, 2, 8.0, 8, 8, 4, false)), seat);
     check(touch.min < 0.002, 'touching parts read 0 mm, got ' + touch.min.toFixed(3));
+    check(touch.inside === 0, 'touching parts are not an overlap, got ' + touch.inside);
 
     const overlap = run(binaryStl(box(2, 2, 7.5, 8, 8, 4, false)), seat);
     check(overlap.inside > 0, 'overlap reports faces inside, got ' + overlap.inside);

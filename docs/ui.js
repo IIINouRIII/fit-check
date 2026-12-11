@@ -135,6 +135,7 @@
     if (r.inside > 0) row('Faces inside B', r.inside.toLocaleString() + ' (overlap)', 'warn');
 
     if (r.inside > 0) setVerdict('broken', 'Overlap · ' + r.inside + ' faces of A are inside B');
+    else if (r.min >= 0 && r.min < 0.002) setVerdict('broken', 'Touching · the smallest gap is 0 mm');
     else if (s.nearFaces > 0) setVerdict('warn', s.nearFaces + ' faces closer than ' + fmt(limit, 2) + ' mm');
     else setVerdict('ok', 'No face closer than ' + fmt(limit, 2) + ' mm');
 
